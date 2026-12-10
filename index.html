@@ -87,8 +87,19 @@
   }
   .m{display:none}
   @media(max-width:880px){.d{display:none}.m{display:inline}}
-  @media(max-width:720px){.links a:not(.btn){display:none}}
+  .lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;font-size:13px;font-weight:700}
+  .lang b,.lang a{padding:6px 11px;text-decoration:none}
+  .lang b{background:var(--text);color:#111}
+  .lang a{color:var(--muted)!important}
+  .lang a:hover{color:var(--text)!important}
+  .copy{margin-left:10px}
+  .contact-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .links .btn{white-space:nowrap}
+  @media(max-width:720px){.links > a:not(.btn){display:none}.links{gap:10px}.links .btn{padding:8px 13px;font-size:13px}}
+  @media(max-width:520px){.links .btn{display:none}}
 </style>
+<link rel="alternate" hreflang="ro" href="https://hellospotlystudios.github.io/">
+<link rel="alternate" hreflang="en" href="https://hellospotlystudios.github.io/en/">
 </head>
 <body>
 
@@ -102,6 +113,7 @@
         <a href="#cum">Cum lucrăm</a>
         <a href="#intrebari">Întrebări</a>
         <a href="#contact" class="btn">Cere o probă gratuită</a>
+        <span class="lang"><b>RO</b><a href="en/" hreflang="en">EN</a></span>
       </div>
     </nav>
   </div>
@@ -243,7 +255,10 @@
       <div class="final">
         <h2>Vrei să vezi cum ar arăta reclama ta?</h2>
         <p>Scrie-ne ce afacere ai și ce vrei să promovezi. Îți facem o reclamă de probă gratuită, fără nicio obligație.</p>
-        <a class="btn" href="mailto:hello.spotly.studios@gmail.com?subject=Vreau%20o%20reclam%C4%83%20de%20prob%C4%83">hello.spotly.studios@gmail.com</a>
+        <div class="contact-btns">
+          <a class="btn" href="mailto:hello.spotly.studios@gmail.com?subject=Vreau%20o%20reclam%C4%83%20de%20prob%C4%83">hello.spotly.studios@gmail.com</a>
+          <button class="btn ghost" id="copy" type="button">Copiază adresa</button>
+        </div>
       </div>
     </div>
   </section>
@@ -263,6 +278,12 @@
     v.controls = true;
     v.play();
     b.hidden = true;
+  });
+  const c = document.getElementById('copy');
+  c.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText('hello.spotly.studios@gmail.com'); c.textContent = 'Copiat ✓'; }
+    catch (e) { c.textContent = 'hello.spotly.studios@gmail.com'; }
+    setTimeout(() => { c.textContent = 'Copiază adresa'; }, 2500);
   });
 </script>
 </body>
