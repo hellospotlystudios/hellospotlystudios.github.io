@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spotly Studios — Reclame video cu AI și tururi video pentru imobiliare</title>
+<meta name="description" content="Spotly Studios creează reclame video cu AI pentru afaceri din România și tururi video AI pentru apartamente, din pozele tale. Fără filmări. Prima reclamă de probă e gratuită.">
+<style>
+  :root{
+    --bg:#0d0f14; --bg2:#141821; --card:#1a1f2b; --line:#2a3142;
+    --text:#eef1f6; --muted:#9aa3b5; --accent:#ff6b3d; --accent2:#ffb03d;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+  a{color:inherit}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 22px}
+  header{position:sticky;top:0;z-index:10;background:rgba(13,15,20,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-weight:800;font-size:20px;letter-spacing:-.5px;text-decoration:none}
+  .logo span{color:var(--accent)}
+  .links{display:flex;gap:26px;align-items:center}
+  .links a{text-decoration:none;color:var(--muted);font-size:15px}
+  .links a:hover{color:var(--text)}
+  .btn{display:inline-block;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#111;font-weight:700;text-decoration:none;padding:13px 24px;border-radius:999px;transition:transform .15s;border:0;cursor:pointer;font-size:16px}
+  .btn:hover{transform:translateY(-2px)}
+  .btn.ghost{background:none;color:var(--text);border:1px solid var(--line)}
+  .links .btn{color:#111;padding:9px 18px;font-size:14px}
+
+  /* hero */
+  .hero{padding:70px 0 80px;display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+  .pill{display:inline-block;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:6px 14px;font-size:13px;margin-bottom:22px}
+  h1{font-size:clamp(34px,5.4vw,56px);line-height:1.08;letter-spacing:-1.5px;margin-bottom:20px}
+  h1 em{font-style:normal;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p.lead{color:var(--muted);font-size:19px;max-width:560px;margin-bottom:32px}
+  .cta{display:flex;gap:14px;flex-wrap:wrap}
+  .facts{display:flex;gap:28px;margin-top:38px;flex-wrap:wrap}
+  .facts div{font-size:14px;color:var(--muted)}
+  .facts b{display:block;font-size:24px;color:var(--text);letter-spacing:-.5px}
+
+  .showcase{position:relative;justify-self:center;width:100%;max-width:320px}
+  .showcase:before{content:"";position:absolute;inset:-40px;background:radial-gradient(closest-side,rgba(255,107,61,.35),transparent);filter:blur(20px);z-index:0}
+  .phone{position:relative;z-index:1;aspect-ratio:9/16;border-radius:34px;border:9px solid #05060a;background:#000;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 0 1px #2a3142}
+  .phone video{width:100%;height:100%;object-fit:cover;display:block}
+  .tag{position:absolute;top:14px;left:14px;z-index:2;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);font-size:11px;font-weight:600;padding:5px 11px;border-radius:999px;letter-spacing:.4px}
+  .sound{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);z-index:2;background:rgba(255,255,255,.92);color:#111;border:0;border-radius:999px;padding:9px 16px;font-weight:700;font-size:13.5px;cursor:pointer;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+  .sound[hidden]{display:none}
+  .caption{position:relative;z-index:1;text-align:center;color:var(--muted);font-size:13.5px;margin-top:16px}
+
+  section{padding:76px 0}
+  .alt{background:var(--bg2)}
+  h2{font-size:clamp(26px,4vw,38px);letter-spacing:-.8px;margin-bottom:12px;text-align:center}
+  .sub{color:var(--muted);text-align:center;max-width:640px;margin:0 auto 46px;font-size:17px}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+  .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  @media(max-width:980px){.grid4{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.grid4{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px}
+  .card h3{font-size:20px;margin-bottom:10px}
+  .card p,.card li{color:var(--muted);font-size:15.5px}
+  .card ul{list-style:none;margin-top:14px}
+  .card li{padding-left:24px;position:relative;margin-bottom:7px}
+  .card li:before{content:"✓";position:absolute;left:0;color:var(--accent)}
+  .icon{font-size:30px;margin-bottom:14px}
+  .step{font-size:13px;font-weight:700;color:var(--accent);margin-bottom:8px;letter-spacing:.6px}
+  .num{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#111;font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+  .quote{font-style:italic;color:var(--text)!important;border-left:3px solid var(--accent);padding-left:12px;margin-top:10px}
+
+  .next{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center;background:linear-gradient(135deg,rgba(255,107,61,.16),rgba(255,176,61,.06));border:1px solid var(--line);border-radius:24px;padding:40px 44px}
+  .next h3{font-size:26px;letter-spacing:-.5px;margin-bottom:8px}
+  .next p{color:var(--muted);font-size:16.5px;max-width:620px}
+
+  details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin-bottom:12px}
+  summary{cursor:pointer;font-weight:600;font-size:16.5px}
+  details p{color:var(--muted);margin-top:12px;font-size:15.5px}
+  .final{text-align:center;background:linear-gradient(135deg,rgba(255,107,61,.15),rgba(255,176,61,.08));border:1px solid var(--line);border-radius:24px;padding:56px 26px}
+  .final p{color:var(--muted);max-width:560px;margin:0 auto 28px}
+  footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:14px;text-align:center}
+
+  @media(max-width:880px){
+    .hero{grid-template-columns:1fr;gap:46px;padding:46px 0 60px;text-align:center}
+    .hero p.lead{margin-left:auto;margin-right:auto}
+    .cta,.facts{justify-content:center}
+    .showcase{max-width:280px}
+    .next{grid-template-columns:1fr;text-align:center;padding:34px 24px}
+  }
+  .m{display:none}
+  @media(max-width:880px){.d{display:none}.m{display:inline}}
+  @media(max-width:720px){.links a:not(.btn){display:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <a href="#" class="logo">Spotly<span>.</span>Studios</a>
+      <div class="links">
+        <a href="#exemplu">Exemplu</a>
+        <a href="#servicii">Servicii</a>
+        <a href="#cum">Cum lucrăm</a>
+        <a href="#intrebari">Întrebări</a>
+        <a href="#contact" class="btn">Cere o probă gratuită</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div>
+      <div class="pill">Reclame video create cu AI · România</div>
+      <h1>Reclame video care se&nbsp;văd.<br><em>Fără filmări, fără studio.</em></h1>
+      <p class="lead">Clipul <span class="d">din dreapta</span><span class="m">de mai jos</span> nu a fost filmat. Prezentatoarea, cabinetul și vocea sunt create integral cu AI. Putem face la fel pentru afacerea ta, plus tururi video pentru apartamente, direct din pozele tale.</p>
+      <div class="cta">
+        <a href="#contact" class="btn">Vreau o reclamă de probă gratuită</a>
+        <a href="#exemplu" class="btn ghost">Cum am făcut clipul</a>
+      </div>
+      <div class="facts">
+        <div><b>0</b>filmări</div>
+        <div><b>0</b>actori</div>
+        <div><b>15 s</b>gata de postat</div>
+      </div>
+    </div>
+
+    <div class="showcase">
+      <div class="phone">
+        <span class="tag">CREAT CU AI · CLINICĂ FICTIVĂ</span>
+        <video id="demo" src="albeo-dental-v2.mp4" autoplay muted loop playsinline preload="auto"></video>
+        <button class="sound" id="sound" type="button">🔊 Pornește sunetul</button>
+      </div>
+      <div class="caption">Exemplu: reclamă pentru „Albeo”, o clinică stomatologică inventată</div>
+    </div>
+  </div>
+
+  <section id="exemplu" class="alt">
+    <div class="wrap">
+      <h2>Cum am făcut acest clip</h2>
+      <p class="sub">De la o idee de o frază la o reclamă gata de postat. Același proces îl folosim pentru afacerea ta.</p>
+      <div class="grid4">
+        <div class="card">
+          <div class="num">1</div>
+          <h3>Ideea</h3>
+          <p>O clinică vrea să-și promoveze albirea dentară înainte de sărbători, cu un mesaj cald și credibil.</p>
+        </div>
+        <div class="card">
+          <div class="num">2</div>
+          <h3>Scenariul</h3>
+          <p>Replici scurte, în română vorbită, cum ar spune-o un om din clinică, nu un crainic.</p>
+          <p class="quote">„Aici, la Albeo, o face direct medicul, după o consultație.”</p>
+        </div>
+        <div class="card">
+          <div class="num">3</div>
+          <h3>Producția cu AI</h3>
+          <p>Am creat prezentatoarea, cabinetul și vocea, în stilul unui clip filmat cu telefonul, ca să pară natural în feed.</p>
+        </div>
+        <div class="card">
+          <div class="num">4</div>
+          <h3>Rezultatul</h3>
+          <p>15 secunde, format vertical pentru Reels, TikTok și Facebook. Verificat cadru cu cadru înainte de livrare.</p>
+        </div>
+      </div>
+
+      <div class="next" style="margin-top:34px">
+        <div>
+          <h3>Următorul exemplu poate fi afacerea ta</h3>
+          <p>Un clip pe domeniul tău spune mai mult decât orice portofoliu. Spune-ne ce faci și îți pregătim gratuit o reclamă de probă, fără nicio obligație.</p>
+        </div>
+        <a href="#contact" class="btn">Vreau proba gratuită</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="servicii">
+    <div class="wrap">
+      <h2>Ce facem</h2>
+      <p class="sub">Două servicii, același principiu: conținut video profesionist, fără echipă de filmare.</p>
+      <div class="grid2">
+        <div class="card">
+          <div class="icon">🎬</div>
+          <h3>Reclame video cu AI</h3>
+          <p>Clipuri scurte pentru Facebook, Instagram și TikTok, gândite pentru afacerea ta: clinică, restaurant, salon, magazin, service sau orice alt domeniu.</p>
+          <ul>
+            <li>Format vertical, gata de postat</li>
+            <li>Mesaj și replici adaptate clienților tăi</li>
+            <li>Variante pentru promoții, sezon sau lansări</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="icon">🏠</div>
+          <h3>Tururi video AI pentru apartamente</h3>
+          <p>Din 12–20 de poze sau un clip scurt filmat cu telefonul, creăm un tur video cu mișcare fluidă, ca și cum ai trece prin cameră cu o cameră profesională.</p>
+          <ul>
+            <li>Pentru regim hotelier, chirii și vânzări</li>
+            <li>Lucrăm cu clienți din toată țara, fără deplasare</li>
+            <li>Nu adăugăm și nu modificăm nimic din spațiu</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cum" class="alt">
+    <div class="wrap">
+      <h2>Cum lucrăm</h2>
+      <p class="sub">Simplu, totul pe email. Nu e nevoie să ne întâlnim și nici să filmezi ceva special.</p>
+      <div class="grid3">
+        <div class="card">
+          <div class="step">PASUL 1</div>
+          <h3>Ne scrii</h3>
+          <p>Ne spui pe scurt ce faci și ce vrei să promovezi. Pentru tururi, ne trimiți pozele sau un clip făcut cu telefonul.</p>
+        </div>
+        <div class="card">
+          <div class="step">PASUL 2</div>
+          <h3>Creăm clipul</h3>
+          <p>Scriem scenariul, construim reclama sau turul și verificăm fiecare cadru, ca rezultatul să arate exact ce oferi.</p>
+        </div>
+        <div class="card">
+          <div class="step">PASUL 3</div>
+          <h3>Primești varianta finală</h3>
+          <p>Ai la dispoziție ajustări, apoi primești clipul gata de postat. Pentru tururi, livrarea e de obicei în 2–3 zile de la primirea materialelor.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="intrebari">
+    <div class="wrap" style="max-width:780px">
+      <h2>Întrebări frecvente</h2>
+      <p class="sub">Dacă nu găsești răspunsul aici, scrie-ne.</p>
+      <details><summary>Cât costă?</summary><p>Prețul depinde de lungimea și tipul clipului. Prima reclamă de probă este gratuită, ca să vezi rezultatul înainte să decizi. Pentru o ofertă exactă, scrie-ne.</p></details>
+      <details><summary>Persoanele din clip sunt reale?</summary><p>În exemplul de pe site, nu: prezentatoarea, cabinetul și vocea sunt create cu AI, iar clinica e inventată. Pentru tine putem folosi persoane create cu AI sau imagini reale primite de la tine. Conținutul creat cu AI îl marcăm mereu ca atare.</p></details>
+      <details><summary>Chiar nu trebuie să filmez nimic?</summary><p>Pentru reclame, nu. Pentru tururi de apartamente avem nevoie de 12–20 de poze clare (inclusiv holul și fiecare ușă dintre camere) sau de un clip de 30–60 de secunde filmat cu telefonul.</p></details>
+      <details><summary>Turul arată spațiul real?</summary><p>Da. Nu adăugăm mobilier, nu schimbăm finisaje și nu „înfrumusețăm” spațiul. Turul arată exact ce apare în pozele tale, doar că în mișcare.</p></details>
+      <details><summary>Lucrați doar în Iași?</summary><p>Avem sediul în Iași, dar lucrăm cu firme din toată România. Totul se face online.</p></details>
+      <details><summary>Unde pot folosi clipurile?</summary><p>Pe Facebook, Instagram, TikTok, pe site-ul tău sau în anunțuri. Primești fișierul video la calitate mare.</p></details>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="final">
+        <h2>Vrei să vezi cum ar arăta reclama ta?</h2>
+        <p>Scrie-ne ce afacere ai și ce vrei să promovezi. Îți facem o reclamă de probă gratuită, fără nicio obligație.</p>
+        <a class="btn" href="mailto:hello.spotly.studios@gmail.com?subject=Vreau%20o%20reclam%C4%83%20de%20prob%C4%83">hello.spotly.studios@gmail.com</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Spotly Studios · Iași, România · <a href="mailto:hello.spotly.studios@gmail.com">hello.spotly.studios@gmail.com</a></div>
+</footer>
+
+<script>
+  const v = document.getElementById('demo');
+  const b = document.getElementById('sound');
+  b.addEventListener('click', () => {
+    v.muted = false;
+    v.currentTime = 0;
+    v.loop = false;
+    v.controls = true;
+    v.play();
+    b.hidden = true;
+  });
+</script>
+</body>
+</html>
