@@ -52,6 +52,8 @@
   h2{font-size:clamp(26px,4vw,38px);letter-spacing:-.8px;margin-bottom:12px;text-align:center}
   .sub{color:var(--muted);text-align:center;max-width:640px;margin:0 auto 46px;font-size:17px}
   .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+  .grid2.svc{grid-template-columns:repeat(2,1fr)}
+  @media(max-width:720px){.grid2.svc{grid-template-columns:1fr}}
   .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
   .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
   @media(max-width:980px){.grid4{grid-template-columns:repeat(2,1fr)}}
@@ -189,7 +191,7 @@
     <div class="wrap">
       <h2>Ce facem</h2>
       <p class="sub">Un singur scop: imaginea firmei tale pe internet să fie la fel de bună ca experiența clienților tăi.</p>
-      <div class="grid2">
+      <div class="grid2 svc">
         <div class="card" id="google">
           <div class="icon">⭐</div>
           <h3>Profilul tău Google, îngrijit</h3>
