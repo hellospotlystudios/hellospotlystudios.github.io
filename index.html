@@ -54,6 +54,15 @@
   .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
   .grid2.svc{grid-template-columns:repeat(2,1fr)}
   @media(max-width:720px){.grid2.svc{grid-template-columns:1fr}}
+  .ba{position:relative;max-width:900px;margin:0 auto;aspect-ratio:3/2;border-radius:18px;overflow:hidden;border:1px solid var(--line);user-select:none;touch-action:pan-y}
+  .ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+  .ba .after{clip-path:inset(0 0 0 var(--pos,50%))}
+  .ba .bar{position:absolute;top:0;bottom:0;left:var(--pos,50%);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 12px rgba(0,0,0,.5);pointer-events:none}
+  .ba .knob{position:absolute;top:50%;left:var(--pos,50%);transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:#fff;color:#111;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 6px 20px rgba(0,0,0,.4);pointer-events:none}
+  .ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+  .ba .lbl{position:absolute;top:14px;background:rgba(0,0,0,.65);backdrop-filter:blur(6px);font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;letter-spacing:.4px;pointer-events:none}
+  .ba .lbl.l{left:14px}.ba .lbl.r{right:14px}
+  .ba-note{color:var(--muted);text-align:center;font-size:13.5px;margin-top:14px}
   .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
   .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
   @media(max-width:980px){.grid4{grid-template-columns:repeat(2,1fr)}}
@@ -237,7 +246,24 @@
     </div>
   </section>
 
-  <section id="cum" class="alt">
+  <section id="inainte-dupa" class="alt">
+    <div class="wrap">
+      <h2>Mobilare virtuală: înainte și după</h2>
+      <p class="sub">Trage de glisor. Aceeași cameră, aceeași poză: pereții, ferestrele și podeaua au rămas neschimbate. Am adăugat doar mobilierul.</p>
+      <div class="ba" id="ba">
+        <img src="mobilare-inainte.jpg" alt="Camera goală, înainte de mobilarea virtuală">
+        <img class="after" src="mobilare-dupa.jpg" alt="Aceeași cameră, mobilată virtual">
+        <span class="lbl l">ÎNAINTE</span>
+        <span class="lbl r">DUPĂ · MOBILAT VIRTUAL</span>
+        <div class="bar"></div><div class="knob">⇆</div>
+        <input type="range" min="0" max="100" value="50" aria-label="Glisor înainte și după">
+      </div>
+      <p class="ba-note">Exemplu de prezentare. Poza camerei goale: Curtis Adams, Pexels. Mobilierul e adăugat cu AI (GenRoom) și marcat „Mobilat virtual”.</p>
+      <div style="text-align:center;margin-top:26px"><a href="#contact" class="btn">Vreau o cameră mobilată gratuit</a></div>
+    </div>
+  </section>
+
+  <section id="cum">
     <div class="wrap">
       <h2>Cum lucrăm</h2>
       <p class="sub">Simplu, totul pe email. Nu e nevoie să ne întâlnim și nici să filmezi ceva special.</p>
@@ -312,6 +338,8 @@
     catch (e) { c.textContent = 'hello.spotly.studios@gmail.com'; }
     setTimeout(() => { c.textContent = 'Copiază adresa'; }, 2500);
   });
+  const ba = document.getElementById('ba');
+  if (ba) { const r = ba.querySelector('input'); const f = () => ba.style.setProperty('--pos', r.value + '%'); r.addEventListener('input', f); f(); }
 </script>
 </body>
 </html>
